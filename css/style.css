@@ -1,0 +1,1335 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+/* =========================================
+   1. CONFIGURAÇÕES GERAIS
+========================================= */
+
+:root {
+    --bg-main: #101820;
+    --bg-header: #171a21;
+    --bg-navigation: #1b2838;
+    --bg-card: #1c2c3d;
+    --bg-card-hover: #263b50;
+    --bg-input: #102638;
+
+    --steam-blue: #1a9fff;
+    --steam-blue-light: #66c0f4;
+    --steam-blue-dark: #0878c9;
+
+    --steam-green: #a4d007;
+
+    --text-primary: #e5e5e5;
+    --text-secondary: #c6d4df;
+    --text-muted: #8fabbf;
+
+    --border-color: rgba(255, 255, 255, 0.08);
+
+    --container-width: 1320px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 110px;
+}
+
+body {
+    background: var(--bg-main);
+    color: var(--text-primary);
+    font-family: 'Inter', Arial, sans-serif;
+    font-size: 14px;
+    min-height: 100vh;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+img {
+    max-width: 100%;
+}
+
+
+/* =========================================
+   2. CABEÇALHO SUPERIOR
+========================================= */
+
+.header {
+    background: var(--bg-header);
+    min-height: 72px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.025);
+}
+
+.header-container {
+    max-width: var(--container-width);
+    min-height: 72px;
+    margin: auto;
+    padding: 0 28px;
+
+    display: flex;
+    align-items: center;
+    gap: 42px;
+}
+
+/* LOGO */
+
+.logo {
+    width: 150px;
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+}
+
+.logo img {
+    width: 150px;
+    max-height: 48px;
+    object-fit: contain;
+}
+
+/* NAVEGAÇÃO PRINCIPAL */
+
+.main-navigation {
+    display: flex;
+    align-items: center;
+    gap: 27px;
+    height: 72px;
+}
+
+.main-navigation a {
+    height: 100%;
+
+    display: flex;
+    align-items: center;
+
+    color: #c6d4df;
+
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.45px;
+
+    border-bottom: 3px solid transparent;
+    padding-top: 3px;
+
+    transition: 0.2s;
+}
+
+.main-navigation a:hover,
+.main-navigation a.active {
+    color: white;
+    border-color: var(--steam-blue-light);
+}
+
+/* USUÁRIO */
+
+.user-area {
+    margin-left: auto;
+
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    color: var(--text-secondary);
+    font-size: 12px;
+}
+
+.user-avatar {
+    width: 26px;
+    height: 26px;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 3px;
+
+    background: linear-gradient(135deg, #5c8da8, #203d56);
+
+    color: white;
+    font-weight: 700;
+}
+
+.user-arrow {
+    color: #7f9db1;
+    font-size: 10px;
+}
+
+
+/* =========================================
+   3. SEGUNDA BARRA DE NAVEGAÇÃO
+========================================= */
+
+.store-navigation {
+    background: var(--bg-navigation);
+
+    border-top: 1px solid rgba(255, 255, 255, 0.035);
+
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.22);
+}
+
+.store-navigation-container {
+    max-width: var(--container-width);
+    min-height: 52px;
+
+    margin: auto;
+    padding: 0 28px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.store-menu,
+.store-actions {
+    display: flex;
+    align-items: center;
+}
+
+.store-menu {
+    gap: 4px;
+}
+
+.store-menu a {
+    padding: 10px 12px;
+
+    color: var(--text-secondary);
+
+    font-size: 11px;
+    font-weight: 700;
+
+    white-space: nowrap;
+
+    transition: 0.2s;
+}
+
+.store-menu a:hover,
+.store-menu a.selected {
+    color: white;
+    background: rgba(102, 192, 244, 0.14);
+}
+
+.store-actions {
+    gap: 14px;
+}
+
+/* BUSCA */
+
+.search-box {
+    display: flex;
+    height: 32px;
+
+    background: #316282;
+
+    border-radius: 2px;
+    overflow: hidden;
+
+    border: 1px solid rgba(0, 0, 0, 0.25);
+}
+
+.search-box input {
+    width: 165px;
+
+    padding: 0 10px;
+
+    border: none;
+    outline: none;
+
+    background: transparent;
+    color: white;
+
+    font-size: 12px;
+}
+
+.search-box input::placeholder {
+    color: #d5e5ef;
+}
+
+.search-box button {
+    width: 35px;
+
+    border: none;
+
+    background: #4c91b8;
+    color: #dff2ff;
+
+    font-size: 23px;
+    line-height: 1;
+
+    transition: 0.2s;
+}
+
+.search-box button:hover {
+    background: #65acd1;
+}
+
+/* LISTA DE DESEJOS */
+
+.wishlist {
+    color: var(--text-secondary);
+
+    font-size: 10px;
+    font-weight: 700;
+
+    white-space: nowrap;
+
+    transition: 0.2s;
+}
+
+.wishlist:hover {
+    color: white;
+}
+
+
+/* =========================================
+   4. ESTRUTURA PRINCIPAL
+========================================= */
+
+.store-layout {
+    max-width: var(--container-width);
+
+    margin: 28px auto 0;
+    padding: 0 28px 40px;
+
+    display: grid;
+    grid-template-columns: 190px minmax(0, 1fr);
+
+    gap: 24px;
+    align-items: start;
+}
+
+.main-content {
+    min-width: 0;
+}
+
+
+/* =========================================
+   5. MENU LATERAL
+========================================= */
+
+.sidebar {
+    padding-top: 4px;
+}
+
+.sidebar-section {
+    margin-bottom: 27px;
+}
+
+.sidebar-section h3 {
+    color: var(--steam-blue-light);
+
+    font-size: 11px;
+    letter-spacing: 1px;
+
+    margin-bottom: 10px;
+}
+
+.sidebar-link {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    padding: 7px 8px;
+
+    color: #a9bac8;
+
+    font-size: 12px;
+
+    border-radius: 2px;
+
+    transition: 0.2s;
+}
+
+.sidebar-link span {
+    width: 15px;
+
+    color: var(--steam-blue-light);
+
+    font-size: 15px;
+    text-align: center;
+}
+
+.sidebar-link:hover,
+.sidebar-link.active {
+    background: #20364a;
+    color: white;
+}
+
+/* DESTAQUE DA SIDEBAR */
+
+.sidebar-promo {
+    padding: 15px 13px;
+
+    background: linear-gradient(145deg, #1d3d57, #172b3c);
+
+    border: 1px solid rgba(102, 192, 244, 0.18);
+}
+
+.sidebar-promo > span {
+    color: var(--steam-blue-light);
+
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.3px;
+}
+
+.sidebar-promo h3 {
+    color: white;
+
+    font-size: 15px;
+    line-height: 1.35;
+
+    margin-top: 9px;
+}
+
+.sidebar-promo p {
+    color: #aabac8;
+
+    font-size: 11px;
+    line-height: 1.6;
+
+    margin: 9px 0 12px;
+}
+
+.sidebar-promo a {
+    color: #8ed3ff;
+
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.sidebar-promo a:hover {
+    color: white;
+}
+
+
+/* =========================================
+   6. BANNER PRINCIPAL
+========================================= */
+
+.hero {
+    height: 345px;
+
+    position: relative;
+    overflow: hidden;
+
+    background: #142334;
+
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+/* IMAGEM DE FUNDO */
+
+.hero-image {
+    position: absolute;
+    inset: 0;
+
+    background-image: url('https://cdn.akamai.steamstatic.com/steam/apps/1245620/library_hero.jpg');
+
+    background-size: cover;
+    background-position: center 42%;
+
+    opacity: 0.82;
+}
+
+/* SOBREPOSIÇÃO ESCURA */
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(9, 18, 29, 0.96) 0%,
+            rgba(9, 18, 29, 0.84) 34%,
+            rgba(9, 18, 29, 0.24) 76%,
+            rgba(9, 18, 29, 0.08) 100%
+        ),
+        linear-gradient(
+            0deg,
+            rgba(8, 16, 26, 0.55),
+            transparent 45%
+        );
+}
+
+/* TEXTO DO BANNER */
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+
+    max-width: 510px;
+
+    padding: 45px 0 0 42px;
+}
+
+.hero-label {
+    display: inline-block;
+
+    color: #9bdcff;
+
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.7px;
+
+    margin-bottom: 17px;
+}
+
+.hero-subtitle {
+    color: #b7d9ed;
+
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.6px;
+
+    margin-bottom: 10px;
+}
+
+.hero-content h1 {
+    color: white;
+
+    font-size: clamp(30px, 4vw, 45px);
+    line-height: 1.08;
+
+    letter-spacing: -1.7px;
+}
+
+.hero-description {
+    max-width: 385px;
+
+    color: #c2d0dc;
+
+    font-size: 12px;
+    line-height: 1.7;
+
+    margin: 14px 0 20px;
+}
+
+/* BOTÃO AZUL */
+
+.primary-button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+
+    min-height: 37px;
+
+    padding: 0 18px;
+
+    color: white;
+
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.3px;
+
+    background: linear-gradient(90deg, #06a5e8, #0878c9);
+
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 2px;
+
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+
+    transition: 0.2s;
+}
+
+.primary-button:hover {
+    filter: brightness(1.18);
+    transform: translateY(-1px);
+}
+
+/* IDENTIFICAÇÃO DO JOGO */
+
+.hero-caption {
+    position: absolute;
+    z-index: 1;
+
+    right: 18px;
+    bottom: 15px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+
+    text-shadow: 0 2px 5px black;
+}
+
+.hero-caption strong {
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.hero-caption span {
+    color: #d4e1eb;
+    font-size: 10px;
+}
+
+
+/* =========================================
+   7. SEÇÕES E TÍTULOS
+========================================= */
+
+.content-section {
+    margin-top: 35px;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 15px;
+
+    margin-bottom: 14px;
+}
+
+.section-label {
+    color: var(--steam-blue-light);
+
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.3px;
+}
+
+.section-header h2 {
+    color: #eaf3f9;
+
+    font-size: 20px;
+    font-weight: 500;
+
+    letter-spacing: -0.5px;
+
+    margin-top: 5px;
+}
+
+.view-all {
+    color: #8fc8e8;
+
+    font-size: 11px;
+    white-space: nowrap;
+
+    padding-bottom: 3px;
+
+    transition: 0.2s;
+}
+
+.view-all:hover {
+    color: white;
+}
+
+
+/* =========================================
+   8. RECOMENDAÇÃO EM DESTAQUE
+========================================= */
+
+.featured-game {
+    display: grid;
+    grid-template-columns: minmax(220px, 42%) 1fr;
+
+    min-height: 190px;
+
+    background: linear-gradient(110deg, #20384d, #172b3d 72%);
+
+    border: 1px solid rgba(102, 192, 244, 0.13);
+
+    box-shadow: 0 7px 18px rgba(0, 0, 0, 0.18);
+}
+
+.featured-game > img {
+    width: 100%;
+    height: 100%;
+    min-height: 190px;
+
+    object-fit: cover;
+}
+
+.featured-game-info {
+    padding: 22px 25px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.featured-label {
+    color: #8ed3ff;
+
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.3px;
+}
+
+.featured-game-info h3 {
+    color: white;
+
+    font-size: 22px;
+
+    margin: 8px 0;
+}
+
+.featured-game-info p {
+    max-width: 550px;
+
+    color: #c0ceda;
+
+    font-size: 11px;
+    line-height: 1.7;
+
+    margin-bottom: 17px;
+}
+
+.featured-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.game-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.game-tags span {
+    padding: 5px 8px;
+
+    color: #c3d9e8;
+    background: rgba(4, 13, 23, 0.34);
+
+    font-size: 9px;
+}
+
+
+/* =========================================
+   9. CARDS DOS JOGOS
+========================================= */
+
+.games-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 13px;
+}
+
+.game-card {
+    display: block;
+
+    min-width: 0;
+
+    background: var(--bg-card);
+
+    border: 1px solid rgba(255, 255, 255, 0.035);
+
+    overflow: hidden;
+
+    transition: 0.2s;
+}
+
+.game-card:hover {
+    transform: translateY(-3px);
+
+    background: var(--bg-card-hover);
+
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.24);
+}
+
+.game-card img {
+    display: block;
+
+    width: 100%;
+    aspect-ratio: 460 / 215;
+
+    object-fit: cover;
+
+    background: #25384a;
+}
+
+.game-card-info {
+    padding: 10px 11px 11px;
+}
+
+.game-card h3 {
+    color: #e5edf4;
+
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.35;
+
+    margin-bottom: 9px;
+
+    min-height: 31px;
+}
+
+.game-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+}
+
+.game-genre {
+    color: #8cabbf;
+
+    font-size: 9px;
+
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.price {
+    color: #c6d4df;
+
+    font-size: 10px;
+    white-space: nowrap;
+}
+
+
+/* =========================================
+   10. OFERTAS ESPECIAIS
+========================================= */
+
+.offers-container {
+    display: grid;
+    grid-template-columns: 190px 1fr;
+    gap: 14px;
+
+    padding: 14px;
+
+    background: linear-gradient(110deg, #263f50, #1a2d3d);
+}
+
+.offers-intro {
+    padding: 10px 8px;
+}
+
+.discount-icon {
+    display: grid;
+    place-items: center;
+
+    width: 30px;
+    height: 30px;
+
+    border-radius: 50%;
+
+    background: var(--steam-green);
+    color: #24320d;
+
+    font-size: 19px;
+    font-weight: 800;
+}
+
+.offers-intro h3 {
+    color: white;
+
+    font-size: 17px;
+    line-height: 1.3;
+
+    margin: 12px 0 7px;
+}
+
+.offers-intro p {
+    color: #aebdca;
+
+    font-size: 10px;
+    line-height: 1.6;
+}
+
+.offers-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.discount {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.discount-badge {
+    padding: 5px 6px;
+
+    background: var(--steam-green);
+    color: #24320d;
+
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.old-price {
+    color: #8194a3;
+
+    font-size: 9px;
+
+    text-decoration: line-through;
+}
+
+.new-price {
+    color: #d7e8b0;
+    font-size: 10px;
+}
+
+
+/* =========================================
+   11. JOGOS POPULARES
+========================================= */
+
+.popular-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.popular-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 8px;
+
+    background: var(--bg-card);
+
+    border: 1px solid var(--border-color);
+
+    transition: 0.2s;
+}
+
+.popular-item:hover {
+    background: var(--bg-card-hover);
+}
+
+.popular-item img {
+    width: 112px;
+
+    aspect-ratio: 460 / 215;
+
+    object-fit: cover;
+}
+
+.popular-item strong {
+    display: block;
+
+    color: #e8f0f5;
+
+    font-size: 11px;
+
+    margin-bottom: 5px;
+}
+
+.popular-item span {
+    color: #92a9b9;
+    font-size: 9px;
+}
+
+
+/* =========================================
+   12. CATEGORIAS
+========================================= */
+
+.categories-grid {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.category-card {
+    min-height: 104px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+
+    background: linear-gradient(145deg, #24435b, #182b3c);
+
+    border: 1px solid rgba(102, 192, 244, 0.1);
+
+    transition: 0.2s;
+}
+
+.category-card:hover {
+    transform: translateY(-3px);
+    filter: brightness(1.2);
+}
+
+.category-card span {
+    color: #8ed3ff;
+    font-size: 25px;
+}
+
+.category-card strong {
+    color: #e4eef5;
+    font-size: 11px;
+}
+
+
+/* =========================================
+   13. BANNER INFERIOR
+========================================= */
+
+.bottom-banner {
+    margin-top: 38px;
+    padding: 25px 28px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+
+    background: linear-gradient(100deg, #1b3449, #1b2838);
+
+    border-left: 3px solid var(--steam-blue);
+}
+
+.bottom-banner h2 {
+    color: white;
+
+    font-size: 19px;
+
+    margin: 7px 0;
+}
+
+.bottom-banner p {
+    color: #aebdca;
+
+    font-size: 11px;
+}
+
+
+/* =========================================
+   14. RODAPÉ
+========================================= */
+
+.footer {
+    margin-top: 38px;
+    padding: 24px 0 8px;
+
+    border-top: 1px solid var(--border-color);
+
+    color: #8194a3;
+}
+
+.footer-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.footer-brand img {
+    width: 90px;
+
+    filter: grayscale(1);
+    opacity: 0.8;
+}
+
+.footer-brand span {
+    color: #8fa6b8;
+
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.footer > p {
+    max-width: 600px;
+
+    font-size: 10px;
+    line-height: 1.6;
+
+    margin-top: 12px;
+}
+
+.footer-bottom {
+    margin-top: 20px;
+    padding-top: 13px;
+
+    border-top: 1px solid var(--border-color);
+
+    display: flex;
+    justify-content: space-between;
+
+    font-size: 9px;
+}
+
+.footer-bottom a {
+    color: #8fc8e8;
+}
+
+
+/* =========================================
+   15. RESPONSIVIDADE - TABLETS
+========================================= */
+
+@media (max-width: 1100px) {
+
+    .store-navigation-container {
+        align-items: flex-start;
+        flex-direction: column;
+
+        padding-top: 10px;
+        padding-bottom: 10px;
+
+        gap: 8px;
+    }
+
+    .store-menu {
+        flex-wrap: wrap;
+    }
+
+    .store-actions {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .store-layout {
+        grid-template-columns: 165px minmax(0, 1fr);
+        gap: 18px;
+    }
+
+    .games-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .offers-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+
+/* =========================================
+   16. RESPONSIVIDADE - CELULARES
+========================================= */
+
+@media (max-width: 760px) {
+
+    .header-container {
+        padding: 0 16px;
+        gap: 20px;
+    }
+
+    .logo,
+    .logo img {
+        width: 115px;
+    }
+
+    .main-navigation {
+        gap: 13px;
+    }
+
+    .main-navigation a {
+        font-size: 10px;
+    }
+
+    .user-area span:not(.user-avatar) {
+        display: none;
+    }
+
+    .store-navigation-container {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+    .store-menu {
+        gap: 0;
+    }
+
+    .store-menu a {
+        padding: 8px 9px;
+        font-size: 9px;
+    }
+
+    .store-layout {
+        display: block;
+
+        margin-top: 18px;
+        padding: 0 16px 30px;
+    }
+
+    .sidebar {
+        display: none;
+    }
+
+    .hero {
+        height: 330px;
+    }
+
+    .hero-content {
+        padding: 38px 24px 0;
+    }
+
+    .hero-content h1 {
+        font-size: 36px;
+    }
+
+    .featured-game {
+        grid-template-columns: 1fr;
+    }
+
+    .featured-game > img {
+        min-height: 0;
+        aspect-ratio: 460 / 215;
+    }
+
+    .featured-game-info {
+        padding: 18px;
+    }
+
+    .offers-container {
+        grid-template-columns: 1fr;
+    }
+
+    .offers-intro {
+        padding: 3px 4px;
+    }
+
+    .offers-intro h3 br {
+        display: none;
+    }
+
+    .categories-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+
+/* =========================================
+   17. RESPONSIVIDADE - CELULARES PEQUENOS
+========================================= */
+
+@media (max-width: 520px) {
+
+    .header-container {
+        min-height: 62px;
+        gap: 12px;
+    }
+
+    .header {
+        min-height: 62px;
+    }
+
+    .logo,
+    .logo img {
+        width: 95px;
+    }
+
+    .main-navigation {
+        gap: 9px;
+        height: 62px;
+    }
+
+    .main-navigation a {
+        font-size: 8px;
+    }
+
+    .user-avatar {
+        width: 22px;
+        height: 22px;
+    }
+
+    .store-menu {
+        overflow-x: auto;
+        width: 100%;
+        flex-wrap: nowrap;
+    }
+
+    .store-menu a {
+        flex-shrink: 0;
+    }
+
+    .store-actions {
+        gap: 8px;
+    }
+
+    .search-box {
+        flex: 1;
+    }
+
+    .search-box input {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .wishlist {
+        font-size: 8px;
+    }
+
+    .hero {
+        height: 350px;
+    }
+
+    .hero-content {
+        padding: 35px 20px 0;
+    }
+
+    .hero-content h1 {
+        font-size: 31px;
+    }
+
+    .hero-description {
+        max-width: 290px;
+    }
+
+    .hero-overlay {
+        background:
+            linear-gradient(
+                90deg,
+                rgba(9, 18, 29, 0.95),
+                rgba(9, 18, 29, 0.55)
+            ),
+            linear-gradient(
+                0deg,
+                rgba(8, 16, 26, 0.5),
+                transparent
+            );
+    }
+
+    .section-header h2 {
+        font-size: 17px;
+    }
+
+    .games-grid,
+    .offers-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 9px;
+    }
+
+    .popular-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .popular-item img {
+        width: 100px;
+    }
+
+    .featured-bottom {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .bottom-banner {
+        align-items: flex-start;
+        flex-direction: column;
+
+        padding: 20px;
+    }
+
+    .footer-bottom {
+        gap: 12px;
+        flex-direction: column;
+    }
+}
